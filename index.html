@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Prodavnica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <!-- Logout dugme -->
+<div id="logoutBox" style="display:none;">
+  <button onclick="logout()">Logout</button>
+</div>
+
+  <!-- Logo -->
+  <div id="logo">
+    <img src="logo.jpg.png" alt="Žuna Trade Logo">
+  </div>
+
+  <!-- Login box -->
+  <div id="loginBox">
+    <h2>Login / Registracija</h2>
+    <div class="form-group">
+      <label for="username">Korisničko ime</label>
+      <input type="text" id="username" placeholder="Unesi korisničko ime">
+    </div>
+    <div class="form-group">
+      <label for="password">Lozinka</label>
+      <input type="password" id="password" placeholder="Unesi lozinku">
+    </div>
+    <div class="btn-group">
+      <button onclick="register()">Registracija</button>
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Shop sekcija -->
+  <div id="shop" style="display:none;">
+    <div id="products"></div>
+
+    <!-- Admin deo -->
+    <div id="adminBox" style="display:none;">
+      <h2>Admin opcije</h2>
+      <button onclick="showAddProductForm()">Dodavanje proizvoda</button>
+    </div>
+  </div>
+
+  <!-- Korpa -->
+  <div id="cartBox" style="display:none;">
+    <h2>Korpa</h2>
+    <ul id="cart"></ul>
+    <button onclick="order()">Poruči</button>
+  </div>
+
+  <!-- Overlay i detalji proizvoda -->
+  <div id="overlay" onclick="closeDetail()"></div>
+  <div id="productDetail"></div>
+
+  <!-- Overlay i modal za dodavanje proizvoda -->
+  <div id="overlayAdmin" onclick="closeAdminForm()" style="display:none;"></div>
+  <div id="adminFormModal" style="display:none;"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

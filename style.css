@@ -1,0 +1,312 @@
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  margin: 0;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #2d3748;
+}
+
+/* Logo */
+#logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 3000;
+}
+
+#logo img {
+  height: 60px;
+  width: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgb(240, 240, 240);
+}
+
+/* Logout dugme gore desno */
+#logoutBox {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 3000;
+}
+
+/* Login box */
+#loginBox {
+  max-width: 400px;
+  margin: 140px auto 50px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+#loginBox h2 {
+  margin-bottom: 30px;
+  color: #2d3748;
+  text-align: center;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"] {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1px solid #cbd5e0;
+  border-radius: 10px;
+  background: #f7fafc;
+  font-size: 1em;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+input:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 6px rgba(49,130,206,0.4);
+  outline: none;
+  background: #ffffff;
+}
+
+/* Buttons */
+button {
+  padding: 12px 24px;
+  margin: 8px;
+  background: linear-gradient(135deg, #3182ce, #2b6cb0);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #2b6cb0, #1a4f80);
+  transform: translateY(-2px);
+}
+
+/* Shop */
+#shop {
+  width: calc(100% - 380px);
+  max-width: 1200px;
+  margin-left: 320px;
+  margin-right: 20px;
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: none;
+}
+
+/* Products grid */
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f7fafc;
+  text-align: center;
+  transition: transform 0.2s, background 0.3s;
+  cursor: pointer;
+}
+
+.product:hover {
+  transform: scale(1.03);
+  background: #edf2f7;
+}
+
+.product-img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.price {
+  display: inline-block;
+  background: #3182ce;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+/* Cart */
+#cartBox {
+  position: fixed;
+  top: 150px;
+  left: 20px;
+  width: 240px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  z-index: 1500;
+  display: none;
+}
+#cart {
+  padding-left: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#cart li {
+  margin-bottom: 10px;
+}
+
+/* Product modal */
+#productDetail {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 600px;
+  width: 90%;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  padding: 30px;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 1001;
+}
+
+#productDetail.show {
+  display: block;
+  opacity: 1;
+}
+
+#productDetail img.detail-img {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  object-fit: contain;
+}
+
+#productDetail .detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 1000;
+}
+
+#overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+/* Admin modal */
+#adminFormModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 500px;
+  width: 90%;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  padding: 30px;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 2001;
+}
+
+#adminFormModal.show {
+  display: block;
+  opacity: 1;
+}
+
+#overlayAdmin {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 2000;
+}
+
+#overlayAdmin.show {
+  display: block;
+  opacity: 1;
+}
+
+/* Inputs u admin modalu */
+#adminFormModal input[type="text"],
+#adminFormModal input[type="number"] {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1px solid #cbd5e0;
+  border-radius: 10px;
+  background: #f7fafc;
+  font-size: 1em;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+#adminFormModal input:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 6px rgba(49,130,206,0.4);
+  outline: none;
+  background: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #loginBox, #shop {
+    max-width: 95%;
+    padding: 15px;
+  }
+
+  #logo img {
+    height: 45px;
+    width: auto;
+  }
+
+  #products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #cartBox {
+    position: static;
+    width: 100%;
+    margin: 20px auto;
+  }
+}
